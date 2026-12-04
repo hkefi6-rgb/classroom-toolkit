@@ -264,6 +264,7 @@ body {
 dialog.class-dialog {
   margin: auto;
   padding: 0;
+  text-align: start;
   border: 2px solid var(--bd-strong);
   border-radius: 1.5rem;
   background-color: var(--bg-surface);

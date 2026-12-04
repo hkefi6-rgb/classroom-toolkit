@@ -133,7 +133,8 @@ function ClassManagerForm({
               }))
             }
             placeholder={'أحمد بن علي\nسارة المنصوري\nيوسف العلمي'}
-            className="mt-1 w-full rounded-2xl border-2 border-border bg-canvas px-4 py-3 text-base font-semibold leading-relaxed text-ink placeholder:text-muted/70"
+            dir="rtl"
+            className="mt-1 w-full rounded-2xl border-2 border-border bg-canvas px-4 py-3 text-start text-base font-semibold leading-relaxed text-ink placeholder:text-muted/70"
           />
           <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
             <span className="text-sm font-bold text-accent-text">

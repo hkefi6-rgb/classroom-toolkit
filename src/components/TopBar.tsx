@@ -19,28 +19,28 @@ export function TopBar({
 
   return (
     <header className="sticky top-0 z-20 border-b border-border-soft bg-canvas/95 backdrop-blur-md">
-      <div className="mx-auto flex max-w-4xl items-center justify-between gap-2 px-3 py-2.5 sm:px-6 sm:py-3">
-        <div className="flex min-w-0 items-center gap-2.5">
+      <div className="mx-auto flex max-w-4xl items-center justify-between gap-2 px-3 py-2 sm:px-6 sm:py-3">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
           <img
             src="/favicon.svg"
             alt=""
-            className="size-9 shrink-0 rounded-xl border border-border-soft sm:size-10"
+            className="size-8 shrink-0 rounded-xl border border-border-soft sm:size-10"
           />
-          <h1 className="truncate text-lg font-black tracking-tight text-ink sm:text-2xl">
+          <h1 className="whitespace-nowrap text-base font-black tracking-tight text-ink sm:text-2xl">
             أدوات القسم
           </h1>
         </div>
 
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <button
             type="button"
             onClick={onOpenClassManager}
             aria-label={`إدارة الأقسام: ${activeClass.name} (${activeClass.students.length} تلاميذ)`}
-            className="inline-flex min-h-12 items-center gap-2 rounded-2xl border-2 border-border bg-surface px-3 py-2 text-sm font-bold text-ink shadow-xs transition-colors hover:bg-surface-alt sm:px-4 sm:text-base"
+            className="inline-flex min-h-12 items-center gap-1.5 rounded-2xl border-2 border-border bg-surface px-2.5 py-1.5 text-xs font-bold text-ink shadow-xs transition-colors hover:bg-surface-alt sm:gap-2 sm:px-4 sm:py-2 sm:text-base"
           >
-            <ClassListIcon className="size-5 shrink-0 text-accent-text" />
-            <span className="truncate max-w-28 sm:max-w-none">{activeClass.name}</span>
-            <span className="inline-flex min-w-7 items-center justify-center rounded-full bg-accent-soft px-2 py-0.5 text-xs font-extrabold text-accent-text sm:text-sm">
+            <ClassListIcon className="size-4 shrink-0 text-accent-text sm:size-5" />
+            <span className="whitespace-nowrap">{activeClass.name}</span>
+            <span className="inline-flex min-w-6 items-center justify-center rounded-full bg-accent-soft px-1.5 py-0.5 text-xs font-extrabold text-accent-text sm:min-w-7 sm:px-2 sm:text-sm">
               {activeClass.students.length}
             </span>
           </button>

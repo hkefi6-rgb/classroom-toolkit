@@ -122,10 +122,10 @@ export function TimerTab({ onRunningBadgeChange }: TimerTabProps) {
         : 'جاهز للبدء'
 
   return (
-    <div className="mx-auto flex w-full max-w-2xl flex-col gap-5">
+    <div className="mx-auto flex w-full max-w-2xl flex-col gap-3.5 sm:gap-4">
       {/* Quick presets */}
-      <section aria-label="مدد سريعة للمؤقت" className="rounded-3xl border border-border-soft bg-surface p-4 shadow-xs sm:p-5">
-        <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
+      <section aria-label="مدد سريعة للمؤقت" className="rounded-3xl border border-border-soft bg-surface p-3.5 shadow-xs sm:p-4">
+        <div className="flex flex-wrap items-center justify-center gap-2">
           {TIMER_PRESETS_MINUTES.map((minutes) => {
             const isSelected = selectedPreset === minutes
             return (
@@ -134,7 +134,7 @@ export function TimerTab({ onRunningBadgeChange }: TimerTabProps) {
                 type="button"
                 aria-pressed={isSelected}
                 onClick={() => applyDurationMinutes(minutes, minutes)}
-                className={`min-h-12 min-w-18 rounded-2xl border-2 px-4 py-2 text-base font-extrabold transition-colors sm:text-lg ${
+                className={`min-h-12 min-w-16 rounded-2xl border-2 px-3.5 py-2 text-sm font-extrabold transition-colors sm:px-4 sm:text-base ${
                   isSelected
                     ? 'border-accent bg-accent text-accent-ink shadow-xs'
                     : 'border-border bg-surface-alt/60 text-ink hover:bg-surface-alt'
@@ -148,9 +148,9 @@ export function TimerTab({ onRunningBadgeChange }: TimerTabProps) {
 
         <form
           onSubmit={handleCustomSubmit}
-          className="mt-4 flex flex-wrap items-end justify-center gap-2.5 border-t border-border-soft pt-4"
+          className="mt-3 flex flex-wrap items-center justify-center gap-2.5 border-t border-border-soft pt-3"
         >
-          <div className="flex flex-col gap-1">
+          <div className="flex flex-col gap-0.5">
             <label htmlFor={customInputId} className="text-sm font-bold text-ink">
               مدة مخصصة (بالدقائق)
             </label>
@@ -168,11 +168,11 @@ export function TimerTab({ onRunningBadgeChange }: TimerTabProps) {
             aria-describedby={customHintId}
             onChange={(e) => setCustomMinutesInput(e.target.value)}
             dir="ltr"
-            className="min-h-12 w-24 rounded-2xl border-2 border-border bg-canvas px-3 py-2 text-center text-lg font-extrabold tabular-nums text-ink"
+            className="min-h-12 w-22 rounded-2xl border-2 border-border bg-canvas px-3 py-1.5 text-center text-lg font-extrabold tabular-nums text-ink"
           />
           <button
             type="submit"
-            className="min-h-12 rounded-2xl border-2 border-border bg-surface-alt px-5 py-2 text-base font-extrabold text-ink transition-colors hover:bg-border-soft/40"
+            className="min-h-12 rounded-2xl border-2 border-border bg-surface-alt px-4 py-1.5 text-base font-extrabold text-ink transition-colors hover:bg-border-soft/40"
           >
             تعيين
           </button>
@@ -180,11 +180,11 @@ export function TimerTab({ onRunningBadgeChange }: TimerTabProps) {
       </section>
 
       {/* Large visual countdown ring */}
-      <section className="flex flex-col items-center justify-center rounded-3xl border border-border-soft bg-surface px-4 py-6 shadow-xs sm:py-8">
+      <section className="flex flex-col items-center justify-center rounded-3xl border border-border-soft bg-surface px-4 py-4 shadow-xs sm:py-5">
         <div className="relative flex items-center justify-center">
           <svg
             viewBox="0 0 260 260"
-            className="size-64 sm:size-76 md:size-84"
+            className="size-52 sm:size-60 md:size-64"
             aria-hidden="true"
           >
             <circle
@@ -212,7 +212,7 @@ export function TimerTab({ onRunningBadgeChange }: TimerTabProps) {
               strokeDasharray={RING_CIRCUMFERENCE}
               strokeDashoffset={dashOffset}
               transform="rotate(-90 130 130)"
-              style={{ transition: 'stroke-dashoffset 140ms linear, stroke 200ms ease' }}
+              style={{ transition: 'stroke-dashoffset 100ms linear, stroke 200ms ease' }}
             />
           </svg>
 
@@ -227,7 +227,7 @@ export function TimerTab({ onRunningBadgeChange }: TimerTabProps) {
               {formattedTime}
             </span>
             <span
-              className={`mt-2 inline-flex items-center rounded-full px-3.5 py-1 text-sm font-extrabold sm:text-base ${
+              className={`mt-1.5 inline-flex items-center rounded-full px-3 py-0.5 text-xs font-extrabold sm:text-sm ${
                 isFinished
                   ? 'bg-danger-soft text-danger-ink'
                   : isUrgent
@@ -243,11 +243,11 @@ export function TimerTab({ onRunningBadgeChange }: TimerTabProps) {
         </div>
 
         {/* Controls */}
-        <div className="mt-6 flex w-full max-w-md flex-wrap items-center justify-center gap-3">
+        <div className="mt-4 flex w-full max-w-md flex-wrap items-center justify-center gap-2.5">
           <button
             type="button"
             onClick={handleStartOrPause}
-            className={`inline-flex min-h-14 flex-1 basis-40 items-center justify-center gap-2.5 rounded-2xl px-6 py-3 text-lg font-black shadow-xs transition-colors sm:text-xl ${
+            className={`inline-flex min-h-13 flex-1 basis-36 items-center justify-center gap-2 rounded-2xl px-5 py-2.5 text-lg font-black shadow-xs transition-colors sm:text-xl ${
               isRunning
                 ? 'border-2 border-warm bg-warm-soft text-warm-ink hover:opacity-90'
                 : 'bg-accent text-accent-ink hover:bg-accent-hover'
@@ -269,19 +269,19 @@ export function TimerTab({ onRunningBadgeChange }: TimerTabProps) {
           <button
             type="button"
             onClick={handleReset}
-            className="inline-flex min-h-14 items-center justify-center gap-2 rounded-2xl border-2 border-border bg-surface-alt px-5 py-3 text-base font-extrabold text-ink transition-colors hover:bg-border-soft/40 sm:text-lg"
+            className="inline-flex min-h-13 items-center justify-center gap-2 rounded-2xl border-2 border-border bg-surface-alt px-4 py-2.5 text-base font-extrabold text-ink transition-colors hover:bg-border-soft/40 sm:text-lg"
           >
             <ResetIcon className="size-5 shrink-0" />
             <span>إعادة ضبط</span>
           </button>
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+        <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
           <button
             type="button"
             aria-pressed={soundEnabled}
             onClick={() => setSoundEnabled((prev) => !prev)}
-            className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-border px-4 py-2 text-sm font-bold text-ink transition-colors hover:bg-surface-alt"
+            className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-border px-3.5 py-2 text-sm font-bold text-ink transition-colors hover:bg-surface-alt"
           >
             {soundEnabled ? (
               <VolumeOnIcon className="size-5 text-accent-text" />

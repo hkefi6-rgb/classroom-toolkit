@@ -111,7 +111,15 @@ export function GroupsTab({
       </section>
 
       {/* Numbered group cards */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div
+        className={`grid grid-cols-1 gap-4 sm:grid-cols-2 ${
+          groups.length === 2 || groups.length === 4
+            ? ''
+            : groups.length >= 7
+              ? 'lg:grid-cols-3 xl:grid-cols-4'
+              : 'lg:grid-cols-3'
+        }`}
+      >
         {groups.map((members, index) => (
           <section
             key={`group-${index + 1}`}
