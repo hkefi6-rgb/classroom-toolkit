@@ -1,0 +1,371 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: "Cairo", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-surface-alt: var(--bg-surface-alt);
+  --color-ink: var(--fg-ink);
+  --color-muted: var(--fg-muted);
+  --color-border: var(--bd-strong);
+  --color-border-soft: var(--bd-soft);
+  --color-accent: var(--brand-accent);
+  --color-accent-hover: var(--brand-accent-hover);
+  --color-accent-ink: var(--brand-accent-ink);
+  --color-accent-soft: var(--brand-accent-soft);
+  --color-accent-text: var(--brand-accent-text);
+  --color-warm: var(--tone-warm);
+  --color-warm-ink: var(--tone-warm-ink);
+  --color-warm-soft: var(--tone-warm-soft);
+  --color-danger: var(--tone-danger);
+  --color-danger-ink: var(--tone-danger-ink);
+  --color-danger-soft: var(--tone-danger-soft);
+  --color-focus: var(--ring-focus);
+}
+
+:root {
+  color-scheme: light dark;
+
+  --bg-canvas-light: #f6f4ef;
+  --bg-canvas-dark: #0e141b;
+  --bg-surface-light: #ffffff;
+  --bg-surface-dark: #17212b;
+  --bg-surface-alt-light: #eae5da;
+  --bg-surface-alt-dark: #202d3b;
+
+  --fg-ink-light: #121821;
+  --fg-ink-dark: #f4f6f8;
+  --fg-muted-light: #3e4856;
+  --fg-muted-dark: #c1ccd9;
+
+  --bd-strong-light: #787266;
+  --bd-strong-dark: #6a7f96;
+  --bd-soft-light: #bbb3a4;
+  --bd-soft-dark: #384a5e;
+
+  --brand-accent-light: #0f5c5c;
+  --brand-accent-dark: #2dd4bf;
+  --brand-accent-hover-light: #0b4747;
+  --brand-accent-hover-dark: #5eead4;
+  --brand-accent-ink-light: #ffffff;
+  --brand-accent-ink-dark: #042421;
+  --brand-accent-soft-light: #dff2ef;
+  --brand-accent-soft-dark: #12383a;
+  --brand-accent-text-light: #0d5252;
+  --brand-accent-text-dark: #5eead4;
+
+  --tone-warm-light: #b45309;
+  --tone-warm-dark: #fbbf24;
+  --tone-warm-ink-light: #78350f;
+  --tone-warm-ink-dark: #fde68a;
+  --tone-warm-soft-light: #fef3c7;
+  --tone-warm-soft-dark: #382909;
+
+  --tone-danger-light: #b42318;
+  --tone-danger-dark: #f87171;
+  --tone-danger-ink-light: #7a1c15;
+  --tone-danger-ink-dark: #fecaca;
+  --tone-danger-soft-light: #fee4e2;
+  --tone-danger-soft-dark: #3b1518;
+
+  --ring-focus-light: #c2410c;
+  --ring-focus-dark: #fbbf24;
+
+  --scrollbar-track-light: #e7e2d7;
+  --scrollbar-track-dark: #131c25;
+  --scrollbar-thumb-light: #6e685d;
+  --scrollbar-thumb-dark: #6c8198;
+
+  /* Fallback defaults (light) for browsers without light-dark() */
+  --bg-canvas: var(--bg-canvas-light);
+  --bg-surface: var(--bg-surface-light);
+  --bg-surface-alt: var(--bg-surface-alt-light);
+  --fg-ink: var(--fg-ink-light);
+  --fg-muted: var(--fg-muted-light);
+  --bd-strong: var(--bd-strong-light);
+  --bd-soft: var(--bd-soft-light);
+  --brand-accent: var(--brand-accent-light);
+  --brand-accent-hover: var(--brand-accent-hover-light);
+  --brand-accent-ink: var(--brand-accent-ink-light);
+  --brand-accent-soft: var(--brand-accent-soft-light);
+  --brand-accent-text: var(--brand-accent-text-light);
+  --tone-warm: var(--tone-warm-light);
+  --tone-warm-ink: var(--tone-warm-ink-light);
+  --tone-warm-soft: var(--tone-warm-soft-light);
+  --tone-danger: var(--tone-danger-light);
+  --tone-danger-ink: var(--tone-danger-ink-light);
+  --tone-danger-soft: var(--tone-danger-soft-light);
+  --ring-focus: var(--ring-focus-light);
+  --scrollbar-track: var(--scrollbar-track-light);
+  --scrollbar-thumb: var(--scrollbar-thumb-light);
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) {
+    --bg-canvas: var(--bg-canvas-dark);
+    --bg-surface: var(--bg-surface-dark);
+    --bg-surface-alt: var(--bg-surface-alt-dark);
+    --fg-ink: var(--fg-ink-dark);
+    --fg-muted: var(--fg-muted-dark);
+    --bd-strong: var(--bd-strong-dark);
+    --bd-soft: var(--bd-soft-dark);
+    --brand-accent: var(--brand-accent-dark);
+    --brand-accent-hover: var(--brand-accent-hover-dark);
+    --brand-accent-ink: var(--brand-accent-ink-dark);
+    --brand-accent-soft: var(--brand-accent-soft-dark);
+    --brand-accent-text: var(--brand-accent-text-dark);
+    --tone-warm: var(--tone-warm-dark);
+    --tone-warm-ink: var(--tone-warm-ink-dark);
+    --tone-warm-soft: var(--tone-warm-soft-dark);
+    --tone-danger: var(--tone-danger-dark);
+    --tone-danger-ink: var(--tone-danger-ink-dark);
+    --tone-danger-soft: var(--tone-danger-soft-dark);
+    --ring-focus: var(--ring-focus-dark);
+    --scrollbar-track: var(--scrollbar-track-dark);
+    --scrollbar-thumb: var(--scrollbar-thumb-dark);
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  --bg-canvas: var(--bg-canvas-dark);
+  --bg-surface: var(--bg-surface-dark);
+  --bg-surface-alt: var(--bg-surface-alt-dark);
+  --fg-ink: var(--fg-ink-dark);
+  --fg-muted: var(--fg-muted-dark);
+  --bd-strong: var(--bd-strong-dark);
+  --bd-soft: var(--bd-soft-dark);
+  --brand-accent: var(--brand-accent-dark);
+  --brand-accent-hover: var(--brand-accent-hover-dark);
+  --brand-accent-ink: var(--brand-accent-ink-dark);
+  --brand-accent-soft: var(--brand-accent-soft-dark);
+  --brand-accent-text: var(--brand-accent-text-dark);
+  --tone-warm: var(--tone-warm-dark);
+  --tone-warm-ink: var(--tone-warm-ink-dark);
+  --tone-warm-soft: var(--tone-warm-soft-dark);
+  --tone-danger: var(--tone-danger-dark);
+  --tone-danger-ink: var(--tone-danger-ink-dark);
+  --tone-danger-soft: var(--tone-danger-soft-dark);
+  --ring-focus: var(--ring-focus-dark);
+  --scrollbar-track: var(--scrollbar-track-dark);
+  --scrollbar-thumb: var(--scrollbar-thumb-dark);
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --bg-canvas: light-dark(var(--bg-canvas-light), var(--bg-canvas-dark));
+    --bg-surface: light-dark(var(--bg-surface-light), var(--bg-surface-dark));
+    --bg-surface-alt: light-dark(var(--bg-surface-alt-light), var(--bg-surface-alt-dark));
+    --fg-ink: light-dark(var(--fg-ink-light), var(--fg-ink-dark));
+    --fg-muted: light-dark(var(--fg-muted-light), var(--fg-muted-dark));
+    --bd-strong: light-dark(var(--bd-strong-light), var(--bd-strong-dark));
+    --bd-soft: light-dark(var(--bd-soft-light), var(--bd-soft-dark));
+    --brand-accent: light-dark(var(--brand-accent-light), var(--brand-accent-dark));
+    --brand-accent-hover: light-dark(var(--brand-accent-hover-light), var(--brand-accent-hover-dark));
+    --brand-accent-ink: light-dark(var(--brand-accent-ink-light), var(--brand-accent-ink-dark));
+    --brand-accent-soft: light-dark(var(--brand-accent-soft-light), var(--brand-accent-soft-dark));
+    --brand-accent-text: light-dark(var(--brand-accent-text-light), var(--brand-accent-text-dark));
+    --tone-warm: light-dark(var(--tone-warm-light), var(--tone-warm-dark));
+    --tone-warm-ink: light-dark(var(--tone-warm-ink-light), var(--tone-warm-ink-dark));
+    --tone-warm-soft: light-dark(var(--tone-warm-soft-light), var(--tone-warm-soft-dark));
+    --tone-danger: light-dark(var(--tone-danger-light), var(--tone-danger-dark));
+    --tone-danger-ink: light-dark(var(--tone-danger-ink-light), var(--tone-danger-ink-dark));
+    --tone-danger-soft: light-dark(var(--tone-danger-soft-light), var(--tone-danger-soft-dark));
+    --ring-focus: light-dark(var(--ring-focus-light), var(--ring-focus-dark));
+    --scrollbar-track: light-dark(var(--scrollbar-track-light), var(--scrollbar-track-dark));
+    --scrollbar-thumb: light-dark(var(--scrollbar-thumb-light), var(--scrollbar-thumb-dark));
+  }
+}
+
+/* Color-scheme UI visibility branching without JS classes */
+.theme-show-when-dark {
+  display: none;
+}
+
+.theme-show-when-light {
+  display: inline-flex;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-show-when-dark {
+    display: inline-flex;
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-show-when-light {
+    display: none;
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-show-when-dark {
+  display: inline-flex;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-show-when-light {
+  display: none;
+}
+
+html {
+  font-family: var(--font-sans);
+  accent-color: var(--brand-accent);
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  background-color: var(--bg-canvas);
+  color: var(--fg-ink);
+}
+
+body {
+  margin: 0;
+  min-block-size: 100dvh;
+  line-height: 1.5;
+  text-align: start;
+  background-color: var(--bg-canvas);
+  color: var(--fg-ink);
+  -webkit-tap-highlight-color: transparent;
+}
+
+:where(a:any-link, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 3px solid var(--ring-focus);
+  outline-offset: 3px;
+}
+
+/* Visually hidden utility (accessible to screen readers) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Accessible bottom tabs indicator: non-color border indicator */
+[role="tab"] {
+  position: relative;
+}
+
+[role="tab"][aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 18%;
+  inset-block-start: 0;
+  border-block-start: 4px solid var(--brand-accent-text);
+  border-radius: 0 0 4px 4px;
+}
+
+/* Native <dialog> modal scroll containment & top-layer presentation */
+dialog.class-dialog {
+  margin: auto;
+  padding: 0;
+  border: 2px solid var(--bd-strong);
+  border-radius: 1.5rem;
+  background-color: var(--bg-surface);
+  color: var(--fg-ink);
+  inline-size: min(94vw, 38rem);
+  max-block-size: min(90dvh, 46rem);
+  box-shadow: 0 24px 48px -12px rgb(10 15 22 / 0.35);
+}
+
+dialog.class-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.class-dialog::backdrop {
+  background-color: rgb(10 15 22 / 0.62);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.class-dialog {
+    transition: opacity 0.18s ease-out, transform 0.18s ease-out, display 0.18s allow-discrete, overlay 0.18s allow-discrete;
+  }
+
+  @starting-style {
+    dialog.class-dialog[open] {
+      opacity: 0;
+      transform: translateY(0.75rem) scale(0.98);
+    }
+  }
+}
+
+/* Native HTML <input type="checkbox" switch> */
+input[type="checkbox"][switch] {
+  accent-color: var(--brand-accent);
+  margin: 0;
+  cursor: pointer;
+  inline-size: 3.125rem;
+  block-size: 1.75rem;
+  flex-shrink: 0;
+}
+
+/* Projector-sized fluid display readouts (clamp max <= 2.5x min for WCAG zoom) */
+.timer-readout {
+  font-size: clamp(2.75rem, 1.5rem + 5.5vw, 5.25rem);
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+
+.picker-student-name {
+  font-size: clamp(2rem, 1.2rem + 4vw, 3.75rem);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+/* Subtle tactile picker reveal motion, opt-in via prefers-reduced-motion */
+@media (prefers-reduced-motion: no-preference) {
+  .picker-shuffling {
+    animation: picker-pulse 0.24s ease-in-out infinite alternate;
+  }
+
+  .picker-settled {
+    animation: picker-pop 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes picker-pulse {
+  from {
+    transform: scale(0.98);
+    opacity: 0.85;
+  }
+  to {
+    transform: scale(1.02);
+    opacity: 1;
+  }
+}
+
+@keyframes picker-pop {
+  from {
+    transform: scale(0.94);
+    opacity: 0.65;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Forced Colors Mode (Windows High Contrast) */
+@media (forced-colors: active) {
+  [role="tab"][aria-selected="true"]::after {
+    border-block-start-color: Highlight;
+  }
+
+  [aria-pressed="true"],
+  [aria-selected="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  dialog.class-dialog {
+    border-color: CanvasText;
+  }
+}

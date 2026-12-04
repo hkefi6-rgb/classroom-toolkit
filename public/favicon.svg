@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="أدوات القسم">
+  <rect width="512" height="512" rx="112" fill="#0f5c5c"/>
+  <rect x="44" y="44" width="424" height="424" rx="84" fill="none" stroke="#2dd4bf" stroke-opacity="0.25" stroke-width="10"/>
+  <!-- Timer arc -->
+  <circle cx="256" cy="256" r="144" fill="none" stroke="#134e4a" stroke-width="28"/>
+  <path d="M 256 112 A 144 144 0 1 1 131.3 328" fill="none" stroke="#f6f4ef" stroke-width="28" stroke-linecap="round"/>
+  <!-- Clock hand + warm classroom spark -->
+  <line x1="256" y1="256" x2="256" y2="174" stroke="#f6f4ef" stroke-width="22" stroke-linecap="round"/>
+  <line x1="256" y1="256" x2="318" y2="290" stroke="#fbbf24" stroke-width="22" stroke-linecap="round"/>
+  <circle cx="256" cy="256" r="20" fill="#fbbf24"/>
+  <!-- Three classroom group dots at bottom-left -->
+  <circle cx="152" cy="364" r="14" fill="#2dd4bf"/>
+  <circle cx="192" cy="364" r="14" fill="#fbbf24"/>
+  <circle cx="232" cy="364" r="14" fill="#f6f4ef"/>
+</svg>
