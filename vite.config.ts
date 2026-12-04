@@ -1,12 +1,36 @@
-import { defineConfig } from 'vite'
+import { readFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
+import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
+const require = createRequire(import.meta.url)
+
+// input-switch-polyfill fetches ./input-switch-polyfill.css relative to its module URL.
+// Emitting it at assets/input-switch-polyfill.css ensures import.meta.resolve() succeeds in production & offline SW.
+function emitSwitchPolyfillCss(): Plugin {
+  return {
+    name: 'emit-switch-polyfill-css',
+    generateBundle() {
+      const cssPath = require.resolve('input-switch-polyfill/input-switch-polyfill.css')
+      this.emitFile({
+        type: 'asset',
+        fileName: 'assets/input-switch-polyfill.css',
+        source: readFileSync(cssPath, 'utf-8'),
+      })
+    },
+  }
+}
+
 export default defineConfig({
+  optimizeDeps: {
+    exclude: ['input-switch-polyfill'],
+  },
   plugins: [
     react(),
     tailwindcss(),
+    emitSwitchPolyfillCss(),
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: [

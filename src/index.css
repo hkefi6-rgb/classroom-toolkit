@@ -302,9 +302,12 @@ input[type="checkbox"][switch] {
   accent-color: var(--brand-accent);
   margin: 0;
   cursor: pointer;
-  inline-size: 3.125rem;
-  block-size: 1.75rem;
+  font-size: 1.5rem;
   flex-shrink: 0;
+}
+
+input[type="checkbox"][switch].switch {
+  top: 0;
 }
 
 /* Projector-sized fluid display readouts (clamp max <= 2.5x min for WCAG zoom) */
