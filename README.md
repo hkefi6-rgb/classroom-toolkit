@@ -1,32 +1,52 @@
-# React + TypeScript + Vite
+# أدوات القسم (Classroom Toolkit)
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+تطبيق ويب تقدمي (PWA) مجاني وسريع موجه للمعلمين، مصمم خصيصاً للهاتف المحمول وللعرض الواضح على شاشة القسم (Projector)، باللغة العربية الكاملة مع دعم اتجاه من اليمين إلى اليسار (`RTL`) وخط **Cairo**، ويعمل **بدون إنترنت** وبدون تسجيل دخول أو خادم خلفي.
 
-Currently, two official plugins are available:
+## المميزات الأساسية
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. **المؤقت (Timer):**
+   - أزرار مدد سريعة (`1`، `3`، `5`، `10`، `15` دقيقة) مع إمكانية إدخال مدة مخصصة (`1` إلى `180` دقيقة).
+   - حلقة عدّ تنازلي بصرية كبيرة وواضحة للعرض على السبورة التفاعلية أو الهاتف.
+   - أزرار **ابدأ / إيقاف مؤقت / إعادة ضبط**، مع استمرار المؤقت بالعمل بدقة عند التنقل بين التبويبات.
+   - جرس تنبيه صوتي لطيف مبني على **Web Audio API** عند انتهاء الوقت (مع زر لكتم/تفعيل الصوت وتجربته).
 
-## React Compiler
+2. **القرعة (Random Picker):**
+   - اختيار تلميذ عشوائي من القسم النشط مع حركة سحب قصيرة ومريحة للعين (تحترم إعدادات تقليل الحركة `prefers-reduced-motion`).
+   - خيار **«عدم تكرار التلميذ المختار»** مع عدّاد للتلاميذ المتبقين وقائمة من تم اختيارهم وزر لإعادة الضبط.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+3. **المجموعات (Group Splitter):**
+   - تقسيم تلاميذ القسم عشوائياً وبشكل متوازن إلى عدد مختار من المجموعات (**2 إلى 8**).
+   - عرض المجموعات في بطاقات مرقّمة واضحة مع زر **«إعادة التوزيع»**.
 
-## Expanding the Oxlint configuration
+4. **إدارة قوائم الأقسام (Class List Manager):**
+   - نافذة منبثقة من الشريط العلوي تحتوي افتراضياً على قسمين جاهزين للتجربة الفورية (**السنة الرابعة** و**السنة الخامسة** بـ 8 أسماء في كل قسم).
+   - إمكانية لصق قائمة أسماء التلاميذ (اسم واحد في كل سطر) لاستبدال القائمة وحفظها تلقائياً في `localStorage`.
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+5. **التصميم والوصولية والعمل دون إنترنت:**
+   - تبديل بين **الوضع النهاري والوضع الليلي** بتباين عالٍ مريح للقراءة عن بُعد.
+   - تطبيق **PWA** قابل للتثبيت على الشاشة الرئيسية للهاتف عبر `manifest.webmanifest` وService Worker (Workbox).
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+## التشغيل المحلي والاختبار
+
+```bash
+# تثبيت الحزم
+npm install
+
+# تشغيل بيئة التطوير
+npm run dev
+
+# تشغيل الاختبارات (Vitest)
+npm test
+
+# فحص الأنواع والتدقيق اللغوي وبناء نسخة الإنتاج
+npx tsc -b --noEmit && npm run lint && npm run build
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## النشر على Netlify
+
+يتضمن المستودع ملف [`netlify.toml`](netlify.toml) مُعدّاً مسبقاً بإعدادات البناء والتوجيه وترويسات الـ PWA:
+
+- **Build command:** `npm run build`
+- **Publish directory:** `dist`
+
+يكفي ربط مستودع GitHub بحساب Netlify لإتمام النشر بنقرة واحدة.
